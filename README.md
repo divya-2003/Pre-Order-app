@@ -1,73 +1,77 @@
-# Welcome to your Lovable project
+# Aromas
 
-## Project info
+Aromas is a restaurant ordering project built with React, TypeScript and Vite. The project is intended to make the food-ordering experience clearer for customers and provide a foundation for restaurant-side order handling.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Project goals
 
-## How can I edit this code?
+- Browse the restaurant menu and review item details.
+- Build and review an order before checkout.
+- Support the project's configured checkout and payment flow.
+- Help staff manage incoming orders and pickup workflows where enabled.
+- Keep the customer experience responsive across desktop and mobile screens.
 
-There are several ways of editing your application.
+> **Project status:** This repository is under active development. Feature availability depends on the current application configuration and connected services. Verify payment, pickup and administrative flows in a development environment before using them operationally.
 
-**Use Lovable**
+## Technology
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+- React 18 and TypeScript
+- Vite
+- Tailwind CSS and shadcn/ui
+- React Router
+- Supabase client integration
+- Cashfree payment SDK dependency
 
-Changes made via Lovable will be committed automatically to this repo.
+## Getting started
 
-**Use your preferred IDE**
+### Requirements
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+- Node.js compatible with the project's Vite version
+- npm (or Bun if you use the existing Bun lockfile)
+- Environment configuration for any connected services used by your local setup
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Install and run
 
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+git clone https://github.com/divya-2003/aromas.git
+cd aromas
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Vite prints the local development URL in the terminal.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Available scripts
 
-**Use GitHub Codespaces**
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Generate a production build (also runs the sitemap-generation prebuild script) |
+| `npm run build:dev` | Build using development mode |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+The sitemap prebuild script uses `bunx`; install Bun as well if your environment does not already provide it.
 
-## What technologies are used for this project?
+## Environment configuration
 
-This project is built with:
+1. Check the source code and your service dashboards to identify the environment variables required by your setup.
+2. Add local values to an untracked `.env` file.
+3. Configure production values through your hosting provider's environment-variable settings.
+4. Never commit real API keys, payment credentials, access tokens, database credentials or private service-role keys.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+The repository intentionally does not provide real credentials. If a credential has ever been committed to a public repository, revoke or rotate it with the relevant provider; deleting the file alone does not remove it from Git history.
 
-## How can I deploy this project?
+## Security
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+- Keep server-only credentials on the server; variables prefixed with `VITE_` are exposed to client-side code.
+- Validate payment results on the server before treating an order as paid.
+- Use test/sandbox credentials during development.
+- Report suspected vulnerabilities privately; see [SECURITY.md](SECURITY.md).
 
-## Can I connect a custom domain to my Lovable project?
+## Contributing
 
-Yes, you can!
+See [CONTRIBUTING.md](CONTRIBUTING.md) for a lightweight development and review checklist.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## Repository
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Source code: https://github.com/divya-2003/aromas
